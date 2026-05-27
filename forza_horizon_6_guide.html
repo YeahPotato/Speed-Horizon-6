@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极限竞速：地平线 6 — 终极通关攻略 | 日本飙车圣经</title>
+<style>
+  :root{
+    --bg:#0a0e1a;
+    --bg2:#101728;
+    --card:#151c2e;
+    --card-hi:#1e2740;
+    --accent:#ff2e63;
+    --accent2:#08d9d6;
+    --gold:#ffd166;
+    --text:#e8edf5;
+    --text-dim:#9aa6bd;
+    --line:#2a3450;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",-apple-system,Segoe UI,sans-serif;line-height:1.7;scroll-behavior:smooth}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{color:var(--accent)}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    min-height:560px;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(255,46,99,.35), transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(8,217,214,.25), transparent 60%),
+      linear-gradient(135deg, #0a0e1a 0%, #1a1230 50%, #0a0e1a 100%);
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(transparent 95%, rgba(255,46,99,.15) 95%),
+      linear-gradient(90deg, transparent 95%, rgba(8,217,214,.15) 95%);
+    background-size:40px 40px;
+    pointer-events:none;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:80px 32px 100px;
+  }
+  .badge{
+    display:inline-block;padding:6px 14px;border:1px solid var(--accent);
+    color:var(--accent);font-size:13px;letter-spacing:2px;border-radius:2px;
+    background:rgba(255,46,99,.08);margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:64px;font-weight:900;line-height:1.1;letter-spacing:-1px;
+    background:linear-gradient(135deg,#fff 0%,#ffd166 60%,#ff2e63 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:20px;
+  }
+  .hero h1 .small{display:block;font-size:24px;font-weight:600;color:var(--text-dim);-webkit-text-fill-color:var(--text-dim);margin-top:10px;letter-spacing:4px}
+  .hero p.lead{font-size:18px;color:var(--text-dim);max-width:720px;margin-bottom:36px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+  .meta-pill{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    padding:10px 16px;border-radius:30px;font-size:13px;color:var(--text);
+  }
+  .meta-pill b{color:var(--accent2)}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:4px;font-weight:700;
+    transition:all .25s;cursor:pointer;border:none;font-size:15px;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#ff5e8a);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,46,99,.4);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--card);color:var(--accent2)}
+
+  /* TOC */
+  .toc{
+    max-width:1100px;margin:-60px auto 60px;padding:30px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    position:relative;z-index:5;
+    box-shadow:0 30px 60px rgba(0,0,0,.4);
+  }
+  .toc h3{font-size:14px;color:var(--text-dim);letter-spacing:3px;margin-bottom:18px}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .toc-grid a{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
+    border-radius:6px;color:var(--text);font-size:14px;
+    border:1px solid transparent;transition:all .2s;
+  }
+  .toc-grid a:hover{background:var(--card-hi);border-color:var(--accent2);color:var(--accent2)}
+  .toc-grid a .num{
+    font-family:"Courier New",monospace;color:var(--accent);font-weight:700;font-size:12px;
+    width:26px;
+  }
+
+  /* Container */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  section h2{
+    font-size:38px;font-weight:900;margin-bottom:14px;letter-spacing:-.5px;
+    display:flex;align-items:center;gap:14px;
+  }
+  section h2 .icon{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#ff5e8a);
+    border-radius:10px;font-size:22px;
+  }
+  section .sub{color:var(--text-dim);font-size:16px;margin-bottom:34px;max-width:760px}
+  h3.sec{font-size:22px;margin:30px 0 14px;color:var(--gold);font-weight:700}
+  h4.sec{font-size:16px;margin:18px 0 8px;color:var(--accent2);font-weight:700;letter-spacing:1px}
+
+  /* Cards */
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px;transition:all .25s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 14px 30px rgba(8,217,214,.12)}
+  .card .tag{
+    display:inline-block;font-size:11px;letter-spacing:2px;color:var(--accent);
+    margin-bottom:8px;font-weight:700;
+  }
+  .card h4{font-size:18px;margin-bottom:8px;color:#fff}
+  .card p{font-size:14px;color:var(--text-dim)}
+
+  /* Highlight callout */
+  .callout{
+    background:linear-gradient(135deg,rgba(255,46,99,.12),rgba(8,217,214,.08));
+    border-left:4px solid var(--accent);padding:18px 22px;border-radius:8px;
+    margin:20px 0;font-size:15px;
+  }
+  .callout.tip{border-color:var(--accent2);background:linear-gradient(135deg,rgba(8,217,214,.1),rgba(255,209,102,.05))}
+  .callout.warn{border-color:var(--gold);background:rgba(255,209,102,.08)}
+  .callout b{color:var(--gold)}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:var(--card);border-radius:8px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--bg2);color:var(--accent2);font-size:13px;letter-spacing:1px}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  td .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .pill-s{background:rgba(255,46,99,.18);color:#ff7da0}
+  .pill-a{background:rgba(255,209,102,.18);color:var(--gold)}
+  .pill-b{background:rgba(8,217,214,.18);color:var(--accent2)}
+  .pill-c{background:rgba(154,166,189,.18);color:var(--text-dim)}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:20px 0 30px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);padding:20px;border-radius:10px;
+    text-align:center;
+  }
+  .stat .n{font-size:34px;font-weight:900;color:var(--accent2);display:block;line-height:1}
+  .stat .l{font-size:13px;color:var(--text-dim);margin-top:8px;display:block;letter-spacing:1px}
+
+  /* Step list */
+  ol.steps{counter-reset:step;list-style:none;padding:0}
+  ol.steps li{
+    counter-increment:step;position:relative;padding:14px 14px 14px 60px;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;
+  }
+  ol.steps li::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),#ff5e8a);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:13px;
+  }
+  ol.steps li b{color:var(--gold)}
+
+  /* Code */
+  code,.code{
+    background:#0c1322;color:var(--accent2);padding:2px 8px;border-radius:4px;
+    font-family:"JetBrains Mono","Consolas",monospace;font-size:13px;
+    border:1px solid var(--line);
+  }
+
+  /* Roadmap */
+  .roadmap{position:relative;padding-left:30px;margin:20px 0}
+  .roadmap::before{
+    content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;
+    background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--gold));
+  }
+  .road-item{position:relative;padding:14px 0 14px 30px;margin-bottom:10px}
+  .road-item::before{
+    content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;
+    border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,46,99,.2);
+  }
+  .road-item h4{color:var(--gold);font-size:18px;margin-bottom:6px}
+  .road-item .when{font-size:12px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px}
+
+  /* FAQ */
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:14px 20px;margin-bottom:10px;
+  }
+  details summary{
+    cursor:pointer;font-weight:700;color:#fff;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  details summary::after{content:"＋";color:var(--accent);font-size:20px}
+  details[open] summary::after{content:"−"}
+  details[open]{border-color:var(--accent2)}
+  details p{margin-top:12px;color:var(--text-dim);font-size:14px}
+
+  /* Footer */
+  footer{
+    text-align:center;padding:50px 30px;color:var(--text-dim);font-size:13px;
+    background:var(--bg2);
+  }
+  footer .quote{font-size:18px;color:var(--gold);font-style:italic;margin-bottom:14px}
+
+  @media (max-width:760px){
+    .hero h1{font-size:42px}
+    .hero h1 .small{font-size:18px}
+    section h2{font-size:28px}
+    .toc{margin:-40px 16px 40px;padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">▶ FORZA HORIZON 6 · 终极攻略</span>
+    <h1>
+      极限竞速：地平线 6
+      <span class="small">JAPAN AWAITS · 日本，等你来开</span>
+    </h1>
+    <p class="lead">
+      从横滨大黑 PA 到榛名山秋名五连发夹弯，从樱花漫天的乡村县道到东京湾跨海大桥的霓虹直道。
+      这不是一份"速通指南"——这是一份让你真正<b style="color:var(--gold)">玩懂日本车文化</b>的飙车圣经。
+    </p>
+    <div class="hero-meta">
+      <span class="meta-pill">🗓 发售：<b>2026.05.19</b></span>
+      <span class="meta-pill">🎮 平台：<b>PC / Xbox / PS5</b></span>
+      <span class="meta-pill">🚗 车辆：<b>550+</b></span>
+      <span class="meta-pill">🏔 地图：<b>东京 + 7 大区域</b></span>
+      <span class="meta-pill">⭐ IGN：<b>8 / 10</b></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#newbie">🚀 新手 5 小时上路</a>
+      <a class="btn btn-ghost" href="#money">💰 刷钱 / 刷点速通</a>
+      <a class="btn btn-ghost" href="#cars">🏎 开荒神车清单</a>
+    </div>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <h3>📖 攻略目录 · TABLE OF CONTENTS</h3>
+  <div class="toc-grid">
+    <a href="#overview"><span class="num">01</span>游戏概览</a>
+    <a href="#newbie"><span class="num">02</span>新手必读</a>
+    <a href="#progress"><span class="num">03</span>腕带晋级</a>
+    <a href="#discover"><span class="num">04</span>探索日本</a>
+    <a href="#cars"><span class="num">05</span>神车推荐</a>
+    <a href="#barn"><span class="num">06</span>谷仓宝藏</a>
+    <a href="#touge"><span class="num">07</span>峠道对决</a>
+    <a href="#drift"><span class="num">08</span>漂移技巧</a>
+    <a href="#money"><span class="num">09</span>刷钱速通</a>
+    <a href="#tune"><span class="num">10</span>调校玄学</a>
+    <a href="#multi"><span class="num">11</span>多人玩法</a>
+    <a href="#tips"><span class="num">12</span>避坑指南</a>
+    <a href="#faq"><span class="num">13</span>常见问题</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- 01 OVERVIEW -->
+<section id="overview">
+  <h2><span class="icon">🗾</span>游戏概览：日本，是这一作的灵魂</h2>
+  <p class="sub">
+    继墨西哥之后，地平线嘉年华终于来到了梦寐以求的日本。这一次开发组没有走"地图越大越好"的老路，
+    而是把<b style="color:var(--gold)">密度</b>和<b style="color:var(--gold)">垂直度</b>做到了极致。
+  </p>
+
+  <div class="stats">
+    <div class="stat"><span class="n">5×</span><span class="l">东京 vs 瓜纳华托</span></div>
+    <div class="stat"><span class="n">550+</span><span class="l">真实车辆收录</span></div>
+    <div class="stat"><span class="n">15</span><span class="l">隐藏谷仓宝藏</span></div>
+    <div class="stat"><span class="n">9</span><span class="l">宝藏车（照片线索）</span></div>
+    <div class="stat"><span class="n">57</span><span class="l">嘉年华成就</span></div>
+    <div class="stat"><span class="n">540°</span><span class="l">方向盘旋转动画</span></div>
+  </div>
+
+  <h3 class="sec">🎌 7 大区域 + 1 座超级都市</h3>
+  <div class="grid-3">
+    <div class="card"><span class="tag">CITY</span><h4>东京市区</h4><p>系列史上最大都市区，涩谷十字、新宿御苑、彩虹大桥、秋叶原电器街，跑车与新干线并驾齐驱。</p></div>
+    <div class="card"><span class="tag">MOUNTAIN</span><h4>大谷 · 榛名山</h4><p>《头文字 D》秋名山的原型，标志性五连发夹弯，1v1 峠道对决的核心赛场。</p></div>
+    <div class="card"><span class="tag">COAST</span><h4>伊东沿海</h4><p>东京湾跨海大桥、码头漂移区、海岸线 GT 巡航圣地。</p></div>
+    <div class="card"><span class="tag">RURAL</span><h4>南金 / 南野</h4><p>樱花县道、稻田小径、神社隐藏路，乡村蜿蜒道路最佳取景地。</p></div>
+    <div class="card"><span class="tag">SNOW</span><h4>日本阿尔卑斯山</h4><p>全年雪域环境，配合新增的轮胎磨损系统，挑战极限抓地力。</p></div>
+    <div class="card"><span class="tag">UNLOCK</span><h4>传奇之岛 Legend Island</h4><p>金色腕带专属——只有成为"地平线传奇"才能登岛的尊贵区域。</p></div>
+  </div>
+
+  <div class="callout">
+    <b>📝 编辑锐评：</b>这不是 1:1 复刻日本，而是把横滨大黑 PA、京都金阁寺、东京塔、富士山做了一次"日本精华拼盘"——
+    <i>"精确性不是重点，感受才是。"</i>（设计总监 Torben Ellert）
+  </div>
+</section>
+
+<!-- 02 NEWBIE -->
+<section id="newbie">
+  <h2><span class="icon">🎯</span>新手 5 小时速成手册</h2>
+  <p class="sub">第一次玩地平线？或者从 FH5 转过来发现手感全变了？跟着这份清单走，少走 80% 弯路。</p>
+
+  <h3 class="sec">⚙️ 第一件事：调对辅助设置</h3>
+  <p style="color:var(--text-dim);margin-bottom:14px">
+    本作日本山路占比极高，雨夜 + 湿滑路面 + 连续发夹弯是家常便饭。<b style="color:var(--accent)">不要直接全关辅助装老司机</b>——你会被 AI 按在地上摩擦。
+  </p>
+
+  <table>
+    <thead><tr><th>设置项</th><th>新手推荐</th><th>原因</th></tr></thead>
+    <tbody>
+      <tr><td>Drivatar 难度</td><td><span class="pill pill-b">High Skilled 以下</span></td><td>前期 AI 已经够压迫</td></tr>
+      <tr><td>ABS</td><td><span class="pill pill-a">开启</span></td><td>山道急刹必备</td></tr>
+      <tr><td>转向模式</td><td><span class="pill pill-b">Standard 标准</span></td><td>容错率高很多</td></tr>
+      <tr><td>循迹控制 TCS</td><td><span class="pill pill-a">开启</span></td><td>防止出弯打滑甩尾</td></tr>
+      <tr><td>稳定控制 STM</td><td><span class="pill pill-a">开启</span></td><td>湿滑山路救命稻草</td></tr>
+      <tr><td>变速</td><td><span class="pill pill-c">自动</span></td><td>先专注路线和刹车点</td></tr>
+      <tr><td>驾驶线</td><td><span class="pill pill-b">仅刹车</span></td><td>学刹车点的最佳方式</td></tr>
+      <tr><td>倒带 Rewind</td><td><span class="pill pill-a">开启</span></td><td>峠道几乎必备</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">🚦 起步车三选一：到底选哪个？</h3>
+  <div class="grid-3">
+    <div class="card" style="border-color:#ff7da0">
+      <span class="tag">★ 推荐</span>
+      <h4>Nissan Silvia 日产 西尔维亚</h4>
+      <p>后驱 + 平衡车重，<b style="color:var(--gold)">天生为漂移而生</b>。日本山路奖励侧滑，从第一分钟开始攒技能点。</p>
+    </div>
+    <div class="card">
+      <span class="tag">均衡</span>
+      <h4>Toyota Celica 丰田 喜美利卡</h4>
+      <p>前置后驱，操控可预测，公路赛和街头赛事不需要升级也够用，稳健派的安全选择。</p>
+    </div>
+    <div class="card">
+      <span class="tag">疯子</span>
+      <h4>1970 GMC Jimmy</h4>
+      <p>一台又老又野的越野车，砸 Bonus Boards 和越野赛专用，<b>但日本背景下略显违和</b>，建议后期再玩。</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <b>💡 小圆点提醒：</b>这三辆车你<b>很快</b>都能拿到，所以别纠结，按你想第一时间体验的玩法选就行。
+  </div>
+
+  <h3 class="sec">📋 头 5 小时清单（照做就行）</h3>
+  <ol class="steps">
+    <li><b>选 Nissan Silvia</b>，刹车线设为"仅刹车"，AI 难度先调到"Above Average"。</li>
+    <li>完成 <b>Horizon Qualifiers 资格赛</b>，拿到第一条黄色腕带。</li>
+    <li>开车去东京市区<b>狂砸 Bonus Boards</b>——快速旅行 Boards 砸得越多，传送费越便宜，最终免费。</li>
+    <li>打开 <b>Festival Playlist 嘉年华清单</b>，先把本周 3 个简单挑战做了，白嫖奖励。</li>
+    <li>买一栋<b>便宜的房产</b>——别急着买车，房产解锁的内容比一辆超跑值得多。</li>
+    <li>切换到 <b>手动挡 + 关闭 TCS</b>，体验是否能驾驭，不行就切回来。</li>
+    <li>跑一场 <b>群马附近的峠道对决</b>，感受这一作的"灵魂"。</li>
+    <li>把 <b>Skill Points 全部投在 Car Mastery 树</b>，换更多超级轮盘抽奖。</li>
+    <li>多余的轮盘车<b>挂上拍卖行</b>——稀有车也许能卖几百万 CR。</li>
+  </ol>
+</section>
+
+<!-- 03 PROGRESSION -->
+<section id="progress">
+  <h2><span class="icon">🎖</span>腕带晋级系统：从游客到传奇</h2>
+  <p class="sub">FH5 那种"你已经是名人了"的开局成为过去。本作回归 FH1 经典——<b>你必须从零证明自己</b>。</p>
+
+  <div class="roadmap">
+    <div class="road-item"><div class="when">STAGE 01 · 入场</div><h4>🟡 黄色腕带 · Rookie 新人</h4><p>完成序章 + 资格赛后获得，正式加入嘉年华。开放黄色印章谷仓 3 处。</p></div>
+    <div class="road-item"><div class="when">STAGE 02 · 起步</div><h4>🟢 绿色腕带 · 嘉年华铁粉</h4><p>晋级赛回归经典 PG 表演秀，<b>跟机甲 + 新干线在东京市区赛跑</b>。</p></div>
+    <div class="road-item"><div class="when">STAGE 03 · 站稳</div><h4>🔵 蓝色腕带 · 声名鹊起</h4><p>解锁 S1 阶车辆门槛，地图蓝色印章谷仓开放（含 R34 GT-R）。</p></div>
+    <div class="road-item"><div class="when">STAGE 04 · 出名</div><h4>🩷 粉色腕带 · 轻而易举</h4><p>真正开始上难度，AI 压迫感骤增，需要会调校才能稳赢。</p></div>
+    <div class="road-item"><div class="when">STAGE 05 · 关键</div><h4>🟠 橙色腕带 · 橙功在望</h4><p>橙色印章解锁后期谷仓（兰博基尼 Diablo SV、F40 等）。</p></div>
+    <div class="road-item"><div class="when">STAGE 06 · 巅峰</div><h4>🟣 紫色腕带 · 万众瞩目</h4><p>S2 / X 级超跑全开放，进入端游难度。</p></div>
+    <div class="road-item"><div class="when">STAGE 07 · 终极</div><h4>🟡 金色腕带 · 地平线传奇</h4><p>解锁 <b>Legend Island 传奇之岛</b> 专属内容、专属车辆、专属赛事。</p></div>
+  </div>
+</section>
+
+<!-- 04 DISCOVER -->
+<section id="discover">
+  <h2><span class="icon">🗺</span>探索日本：千万别跳过的"支线"</h2>
+  <p class="sub">很多新手把 Discover Japan 当支线，结果错过了游戏一半的乐趣 + 大量奖励。</p>
+
+  <div class="grid-2">
+    <div class="card"><span class="tag">CULTURE</span><h4>🎌 一日游 Day Trips</h4><p>玩家变身游客，跟着 NPC 阿美参观东京塔、金阁寺、大黑 PA，故事三星奖励大量声望。</p></div>
+    <div class="card"><span class="tag">JOB</span><h4>🍱 外卖配送 / 出租司机</h4><p>限时送餐、安全送客，每次升级解锁专属服装与车贴，是稳定刷 CR 的副业。</p></div>
+    <div class="card"><span class="tag">CLUB</span><h4>🚗 漂移俱乐部 / 车迷聚会</h4><p>大黑 PA、明大前、首都高 PA 都是聚会点，停 3 个不同点解锁专属成就。</p></div>
+    <div class="card"><span class="tag">PHOTO</span><h4>📸 Promo 拍照模式</h4><p>FH 系列经典玩法。<b>很多老玩家比赛前先拍完整车阵刷进度</b>——一张好照片相当于一场比赛的奖励。</p></div>
+    <div class="card"><span class="tag">COLLECT</span><h4>🐾 吉祥物粉碎</h4><p>地图遍布 200+ 区域吉祥物，全部撞碎奖励金色印章 + 30 成就分。</p></div>
+    <div class="card"><span class="tag">JUMP</span><h4>🪂 危险标志 / 开路先锋</h4><p>悬崖一跃 + 不限路径 AB 点。<b>岩川起飞至少 1 星</b>是金色腕带成就要求。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <b>⚠ 重要：</b>谷仓宝藏（Barn Finds）<b>必须解锁对应颜色印章</b>才能开启。所以 Discover Japan 不是支线，是<b>谷仓的钥匙</b>。
+  </div>
+</section>
+
+<!-- 05 CARS -->
+<section id="cars">
+  <h2><span class="icon">🏎</span>开荒神车 TIER 表</h2>
+  <p class="sub">本作大量玩家共识：<b style="color:var(--gold)">A 级和 S1 初段是 FH6 手感最好的区间</b>。前期别急着上 X 级超跑，反而开不快。</p>
+
+  <h3 class="sec">🌟 万金油 · 一车通吃</h3>
+  <table>
+    <thead><tr><th>等级</th><th>车型</th><th>定位</th><th>价格 / 获取</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill pill-s">SSS</span></td><td>2015 Ultima Evolution Coupe 1020</td><td>公路 + 测速 + 危险标志全能</td><td>嘉年华车展</td></tr>
+      <tr><td><span class="pill pill-s">SSS</span></td><td>Nissan GT-R Nismo (R35)</td><td>公路 / 道路赛 / 嘉年华主力</td><td>仅 256,500 CR · 性价比之王</td></tr>
+      <tr><td><span class="pill pill-a">SS</span></td><td>Ariel Atom 500 V8</td><td>S1 公路赛事性能怪物</td><td>性价比超跑</td></tr>
+      <tr><td><span class="pill pill-a">SS</span></td><td>Lamborghini Revuelto</td><td>多场景超跑</td><td>346,750 CR · 230mph+</td></tr>
+      <tr><td><span class="pill pill-a">S</span></td><td>Ford RS200 Evolution</td><td>越野 / 拉力 / Trailblazer 全能</td><td>码头压力腕带活动免费送</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">🏔 峠道 · 山路对决</h3>
+  <div class="grid-3">
+    <div class="card"><span class="tag">★ 漂移神车</span><h4>Toyota AE86 Trueno</h4><p>《头文字 D》同款，谷仓获取，轻量化 + 后驱平衡，<b>不需要疯狂改装就能跑出顶级圈速</b>。</p></div>
+    <div class="card"><span class="tag">操控之王</span><h4>Mazda RX-7 Type R</h4><p>转子引擎独有韵律，山路漂移区无可替代。</p></div>
+    <div class="card"><span class="tag">AWD 利器</span><h4>Subaru WRX STi</h4><p>四驱 + 平衡功率，雨夜山路最稳的开荒车之一。</p></div>
+    <div class="card"><span class="tag">日系传奇</span><h4>Lancer Evolution IX</h4><p>JDM 信仰，泥地拉力 + 山道双修。</p></div>
+    <div class="card"><span class="tag">轻巧灵动</span><h4>Honda Civic Type R</h4><p>前驱代表，逻辑反人类但跑起来意外丝滑。</p></div>
+    <div class="card"><span class="tag">复古浪漫</span><h4>Toyota GR86</h4><p>初学者最友好的后驱漂移车，调校空间巨大。</p></div>
+  </div>
+
+  <h3 class="sec">🛻 越野 · 拉力 · 危险标志</h3>
+  <div class="grid-3">
+    <div class="card"><h4>Ford Bronco Classic</h4><p>谷仓宝藏，悬挂行程长，地形适应性最强的开荒越野车。</p></div>
+    <div class="card"><h4>Mitsubishi Montero Evolution</h4><p>1997 谷仓车，达喀尔级越野能力。</p></div>
+    <div class="card"><h4>2020 Ford F-450</h4><p>豪华版专属 Forza Edition，<b>9 倍技能点 + 破坏分数加成</b>，刷点神车。</p></div>
+  </div>
+
+  <h3 class="sec">💎 收藏价值（不为跑得快）</h3>
+  <div class="grid-3">
+    <div class="card"><h4>Jaguar XJ220</h4><p>1990s 传奇超跑，谷仓宝藏顶级藏品。</p></div>
+    <div class="card"><h4>Lamborghini Miura P400</h4><p>谷仓里最强综合性能，S1 阶可与新车一战。</p></div>
+    <div class="card"><h4>2025 GR GT Prototype</h4><p>本作封面车，Toyota Gazoo Racing 信仰，停在车友聚会点解锁专属成就。</p></div>
+  </div>
+</section>
+
+<!-- 06 BARN -->
+<section id="barn">
+  <h2><span class="icon">🏚</span>15 处谷仓 + 9 辆宝藏车</h2>
+  <p class="sub">本作的谷仓机制更"硬核"——不再地图标点，<b>必须先升 Discover Japan 等级</b>解锁印章，地图才会出现搜索范围。</p>
+
+  <h3 class="sec">📜 谷仓宝藏完整清单</h3>
+  <table>
+    <thead><tr><th>#</th><th>车辆</th><th>区域</th><th>解锁印章</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>2005 Honda NSX-R GT</td><td>大谷 Ohtani</td><td><span class="pill pill-a">黄</span></td></tr>
+      <tr><td>02</td><td>1987 Ford Sierra Cosworth RS500</td><td>伊东 Ito</td><td><span class="pill pill-a">黄</span></td></tr>
+      <tr><td>03</td><td>1969 Toyota 2000 GT</td><td>伊东 Ito</td><td><span class="pill pill-a">黄</span></td></tr>
+      <tr><td>04</td><td>1971 Nissan Skyline 2000GT-R</td><td>南金 Nangan</td><td><span class="pill pill-b">蓝</span></td></tr>
+      <tr><td>05</td><td>1989 Nissan PAO</td><td>南野 Minamino</td><td><span class="pill pill-b">蓝</span></td></tr>
+      <tr><td>06</td><td>1982 Porsche 911 Turbo 3.3</td><td>大谷 Ohtani</td><td><span class="pill pill-s">粉</span></td></tr>
+      <tr><td>07</td><td>1984 Peugeot 205 Turbo 16</td><td>南野</td><td><span class="pill pill-s">粉</span></td></tr>
+      <tr><td>08</td><td>1962 Lincoln Continental</td><td>南金</td><td><span class="pill pill-s">粉</span></td></tr>
+      <tr><td>09</td><td>1998 Pennzoil NISMO Skyline GT-R</td><td>东京</td><td>橙</td></tr>
+      <tr><td>10</td><td>1997 Mitsubishi Montero Evolution</td><td>北山</td><td>橙</td></tr>
+      <tr><td>11</td><td>1997 Lamborghini Diablo SV</td><td>东京</td><td>橙</td></tr>
+      <tr><td>12</td><td>1998 Nissan R390 (GT1)</td><td>南金</td><td>紫</td></tr>
+      <tr><td>13</td><td>2005 Sierra Lancer Evolution Time Attack</td><td>大谷</td><td>紫</td></tr>
+      <tr><td>14</td><td>1991 Mazda #55 787B</td><td>东京</td><td>金</td></tr>
+      <tr><td>15</td><td>1983 Tomica Skyline Turbo Super Silhouette</td><td>南野</td><td>金</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <b>🚁 找车小技巧：</b>D-Pad 下唤出 Anna，再按上启动<b>无人机</b>，飞起来在谷仓搜索区域上空巡视——
+    比开车找快 5 倍，找到后系统会自动在地图上标点。
+  </div>
+
+  <h3 class="sec">📷 Treasure Cars · 9 辆照片宝藏车</h3>
+  <p style="color:var(--text-dim)">
+    新角色 <b style="color:var(--gold)">Mei</b> 会发给你照片线索，<b>地图不标点</b>——你要自己看图猜地点开过去。
+    这是本作最有探索感的玩法，建议放慢节奏一辆一辆找。
+  </p>
+
+  <h3 class="sec">🛒 Aftermarket Cars · 路边改装车</h3>
+  <p style="color:var(--text-dim)">
+    自由漫游时随机刷新在路边停车场，价格<b>永远低于车展售价</b>，部分还预装了改装件。
+    <b style="color:var(--accent)">看到必买</b>——拍卖行可能赚 10 倍。
+  </p>
+</section>
+
+<!-- 07 TOUGE -->
+<section id="touge">
+  <h2><span class="icon">⛰</span>峠道对决：FH6 的灵魂</h2>
+  <p class="sub">这是新增、也是最具特色的玩法。1v1 赛制，下坡或上坡，没有重置点——一次失误就是输。</p>
+
+  <h3 class="sec">🎯 峠道五大铁律</h3>
+  <ol class="steps">
+    <li><b>外内外（Out-In-Out）</b>不再万能。日本山路很多 5 米以下窄道，要走"晚 Apex"——<b>把刹车点往后压一拍</b>，进弯后期再切方向。</li>
+    <li><b>下坡靠刹车，上坡靠节奏。</b>下坡比赛重在控速，前期建议 ABS 不关。</li>
+    <li><b>白线不要碾。</b>本作湿滑路面对路肩白漆有判定，下雨时碾上去等于直接打滑。</li>
+    <li><b>夜战看尾灯。</b>对手前车灯 + 弯道路灯是最好的"提前预判"信号，跟车 0.5 秒最稳。</li>
+    <li><b>5 场山道对决</b>解锁"白色幽灵"成就。</li>
+  </ol>
+
+  <h3 class="sec">🛞 峠道车辆改装方向</h3>
+  <table>
+    <thead><tr><th>部位</th><th>优先级</th><th>方向</th></tr></thead>
+    <tbody>
+      <tr><td>轮胎</td><td><span class="pill pill-s">必装</span></td><td>赛道半热熔，宁可低马力也要高抓地</td></tr>
+      <tr><td>悬挂</td><td><span class="pill pill-s">必装</span></td><td>调硬一档，但弹簧不要拉满，留行程过减速带</td></tr>
+      <tr><td>差速器</td><td><span class="pill pill-a">推荐</span></td><td>限滑差速 50-60% 加速锁，过弯出力更线性</td></tr>
+      <tr><td>变速箱</td><td><span class="pill pill-a">推荐</span></td><td>赛车变速箱缩短 1/2 档齿比，连续发夹弯不掉转速</td></tr>
+      <tr><td>引擎</td><td><span class="pill pill-c">看情况</span></td><td>峠道车 A 级最舒服，<b>不要无脑堆马力</b></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 08 DRIFT -->
+<section id="drift">
+  <h2><span class="icon">💨</span>漂移技巧 · 大谷 36 星挑战</h2>
+  <p class="sub">"全场焦点"成就要求大谷区域漂移特技 36 星，是金色腕带前最大的拦路虎。</p>
+
+  <h3 class="sec">🔧 漂移车调校核心参数</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>📐 外倾角 Camber</h4>
+      <p>前轮 <code>-2.0° ~ -3.0°</code>（更多入弯抓地）<br>后轮 <code>0° ~ -0.5°</code>（更顺滑的滑行）</p>
+    </div>
+    <div class="card">
+      <h4>🌀 差速器 Diff</h4>
+      <p>加速锁 <code>85% ~ 100%</code><br>减速锁 <code>15% ~ 25%</code><br>—— 越高越易甩，越低越稳</p>
+    </div>
+    <div class="card">
+      <h4>🛞 胎压</h4>
+      <p>前 <code>32 PSI</code> · 后 <code>34-36 PSI</code><br>后胎稍高让滑行更顺畅</p>
+    </div>
+    <div class="card">
+      <h4>⚖️ 重量分布</h4>
+      <p>移除尽可能多重量，但保持 <code>50:50 ~ 53:47</code> 偏后<br>—— 后驱漂移车的黄金比例</p>
+    </div>
+  </div>
+
+  <h3 class="sec">🎮 三个连续漂移技巧</h3>
+  <ol class="steps">
+    <li><b>左脚刹车 + 油门同踩</b>：进弯前轻刹拉重心，立即重踩油门拽尾。</li>
+    <li><b>钟摆漂移（Scandinavian Flick）</b>：连续 S 弯反向小转打破抓地，再正向大转拉甩。</li>
+    <li><b>手刹只用在死弯</b>：超过 90° 的发夹弯才用手刹，否则一锁死扣分严重。</li>
+  </ol>
+</section>
+
+<!-- 09 MONEY -->
+<section id="money">
+  <h2><span class="icon">💰</span>刷钱 / 刷点 / 刷轮盘速通</h2>
+  <p class="sub">嘉年华没钱？车库空荡荡？这套挂机方案让你睡一觉醒来 R 级超跑随便买。</p>
+
+  <h3 class="sec">💵 刷 CR 信用点</h3>
+  <table>
+    <thead><tr><th>方法</th><th>效率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>勁敵模式（Rivals）挂机</td><td>★★★★★</td><td>睡前开上一晚，自动累积，远超手动</td></tr>
+      <tr><td>创意中心赛场（半手动）</td><td>★★★★★</td><td>单场 CR 最高，需要本人在场</td></tr>
+      <tr><td>2019 Toyota Tacoma TRD Pro Forza Edition</td><td>★★★★</td><td><b>豪华版独占 CR 加成车</b>，标准版没有</td></tr>
+      <tr><td>砸 Bonus Boards 全图</td><td>★★★</td><td>一次性收益，但顺带降低快速旅行成本</td></tr>
+      <tr><td>拍卖行倒卖</td><td>★★★★</td><td>稀有 Aftermarket Cars 价差可达 10 倍</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">⭐ 刷技术点 Skill Points（9 倍加成车）</h3>
+  <div class="callout warn">
+    <b>⚠ 上限：</b>每场比赛技术分上限 50 万，每 5 万换 1 技术点（即单场上限 10 点），<b>超过要重开新赛局</b>。
+  </div>
+  <table>
+    <thead><tr><th>版本</th><th>车型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>豪华/尊享</td><td>1999 Dodge Viper GTS ACR Forza Edition</td><td>9× 加成 · 50万 CR</td></tr>
+      <tr><td>豪华/尊享</td><td>1986 Ford XLT Lariat Forza Edition</td><td>9× 加成</td></tr>
+      <tr><td><b style="color:var(--gold)">最强</b></td><td>2020 Ford Super Duty F-450 DRW Platinum FE</td><td><b>9× + 破坏分数加成</b>，撞保龄球瓶最佳</td></tr>
+      <tr><td>标准版</td><td>1998 Subaru Impreza 22B STi Version</td><td>86,000 CR · 9×</td></tr>
+      <tr><td>标准版（推荐）</td><td><b>1977 Ford Escort RS1800 MK2</b></td><td>185,000 CR · <b>9× + 2.5× 累积加成</b>，标准版最强</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">🎰 全自动挂机刷点教程</h3>
+  <ol class="steps">
+    <li>创意中心搜索代码 <code>957 924 600</code> 进入"保龄球瓶直线障碍场"。</li>
+    <li>开 <b>R 级 + 破坏分数加成</b>的卡车（推荐 F-450 FE）。</li>
+    <li>开启<b>自动导航</b>，撞过去全程不用碰手柄。</li>
+    <li>每场 ~45 秒，稳定 2-3 技术点 / 场。</li>
+    <li>挂 1 小时 ≈ 200 技术点 ≈ 200 次超级轮盘抽奖。</li>
+  </ol>
+
+  <h3 class="sec">🎁 超级轮盘 Hot Wheel</h3>
+  <p style="color:var(--text-dim)">
+    技术点全部投入 <b>Car Mastery</b> 树，每辆车都有独立的轮盘奖励。<b>买便宜车（如 Mini Cooper）→ 全树点满 → 赚回 10 倍价值</b>。
+    挂机攒到 1000+ 技术点后，专门花一个晚上点轮盘开盲盒，那种快乐谁开谁知道。
+  </p>
+</section>
+
+<!-- 10 TUNE -->
+<section id="tune">
+  <h2><span class="icon">🔧</span>调校玄学：抄作业最香</h2>
+  <p class="sub"><b style="color:var(--accent)">没有人逼你必须自己调车。</b>暂停菜单 → 调校 → 下载社区高分调校，比 99% 玩家自调还好开。</p>
+
+  <h3 class="sec">📥 抄调校 4 步法</h3>
+  <ol class="steps">
+    <li>在车库选车，进入"升级与调校"。</li>
+    <li>选"<b>查找调校</b>"，按比赛类型（公路 / 越野 / 漂移）筛选。</li>
+    <li>按<b>评分排序</b>，找作者评论 4.5+ 的，下载量越高越稳。</li>
+    <li>跑前确认匹配性能等级（A/S1/S2），跑两圈不顺手就换下一份。</li>
+  </ol>
+
+  <h3 class="sec">🛠 自调三大核心理念（FH6 新版）</h3>
+  <div class="grid-3">
+    <div class="card"><h4>1. 抓地 ＞ 马力</h4><p>本作比 FH5 更看重弯道速度，A 级调到极限往往比 S2 没调好的车快。</p></div>
+    <div class="card"><h4>2. 轮胎宽度优先</h4><p>升级第一刀砍在 Tires 分类，宽胎 + 赛车胎 = 直接 +30 操控。</p></div>
+    <div class="card"><h4>3. 重量分布 50:50</h4><p>变速箱、电池、防滚架——能往中后移的尽量挪，过弯翻天覆地。</p></div>
+  </div>
+
+  <div class="callout">
+    <b>🆕 全新机制：</b>本作引入了 <b style="color:var(--gold)">轮胎磨损 Tire Wear</b>，长比赛后期抓地力会下降。
+    长赛事记得用<b>耐磨胎</b>而不是软胎。
+  </div>
+</section>
+
+<!-- 11 MULTI -->
+<section id="multi">
+  <h2><span class="icon">👥</span>多人玩法：嘉年华独乐乐 ≠ 众乐乐</h2>
+  <p class="sub">本作是历代社交属性最强的一作，CoLab 多人共建是真正的杀手级创新。</p>
+
+  <div class="grid-3">
+    <div class="card"><span class="tag">CO-OP</span><h4>主线合作模式</h4><p>整个 Campaign 可与朋友 4 人合作通关，进度共享，奖励共得。</p></div>
+    <div class="card"><span class="tag">PVP</span><h4>The Eliminator 大逃杀</h4><p>72 人地图大逃杀模式回归，捡车升级，最后一辆活着的车获胜。</p></div>
+    <div class="card"><span class="tag">PVP</span><h4>Hide & Seek 躲猫猫</h4><p>FH5 后期人气模式，开 Mini Cooper 和警车斗智斗勇。</p></div>
+    <div class="card"><span class="tag">EVENT</span><h4>计时赛跑道 + 直线加速</h4><p>无缝接入，Time Attack 全球榜单激情对决。</p></div>
+    <div class="card"><span class="tag">SOCIAL</span><h4>Car Meets 车迷聚会</h4><p>大黑 PA、明大前 PA 实时聚会，秀车贴、秀涂装、秀改装。</p></div>
+    <div class="card"><span class="tag">CREATE</span><h4>CoLab 多人共建</h4><p>EventLab 升级版，<b>多人在线一起设计比赛</b>，地图上任何位置都能放置。</p></div>
+  </div>
+
+  <h3 class="sec">🤝 LINK 协作技能（新机制）</h3>
+  <p style="color:var(--text-dim)">
+    与朋友同时做出特定动作（如同步漂移 / 同步起跳）会触发 <b style="color:var(--gold)">LINK 加成</b>，
+    技能分翻倍。<b>4 人同步漂移</b>解锁"四剑合一"成就。
+  </p>
+</section>
+
+<!-- 12 TIPS -->
+<section id="tips">
+  <h2><span class="icon">⚠</span>10 个 99% 新手都在踩的坑</h2>
+
+  <ol class="steps">
+    <li><b>无视 Bonus Boards</b>：快速旅行 Boards 没砸完之前，每次传送都心疼钱。</li>
+    <li><b>狂买车塞满车库</b>：轮盘 + 谷仓 + 清单奖励，车自然就来了。先存钱买<b>房产</b>。</li>
+    <li><b>跳过 Discover Japan</b>：印章 = 谷仓钥匙 = R390、Diablo SV、787B 这些神车。</li>
+    <li><b>不调校</b>：原厂调校的车被同等级调校过的车吊打。<b>抄作业</b>都比不抄强。</li>
+    <li><b>沉迷 Tourist 难度</b>：CR 收益打折，能稳赢就赶紧调到 Above Average。</li>
+    <li><b>把所有钱砸在超跑上</b>：A 级 + S1 才是本作手感最佳区间，前 30 小时 R 级用不上。</li>
+    <li><b>不挂机刷点</b>：技术点是免费的，不挂机就是亏。</li>
+    <li><b>关闭电台</b>：YOASOBI、Ado 这些 J-Pop 是浸入感的灵魂，关掉等于失去半个游戏。</li>
+    <li><b>不开雷达</b>：Car Proximity Radar 是新无障碍功能，<b>所有玩家都可以开</b>，团战防撞神器。</li>
+    <li><b>忽略 Festival Playlist</b>：每周更新，错过就是错过，独占车 / 涂装多数从这里来。</li>
+  </ol>
+</section>
+
+<!-- 13 FAQ -->
+<section id="faq" style="border-bottom:none">
+  <h2><span class="icon">❓</span>常见问题 FAQ</h2>
+
+  <details>
+    <summary>买标准版（298）、豪华版（398）还是尊享版（498）？</summary>
+    <p>
+      <b>休闲玩家</b>买标准版完全够用。<b>想多车 + Car Pass 30 辆</b>选豪华版（398）。
+      <b>追新党</b>上尊享版（498）—— 主要是<b>提前 4 天解锁</b>+ 两个未来扩展包 + VIP 加成。
+      <b style="color:var(--gold)">订 Game Pass Ultimate</b>则首发免费玩，性价比最高。
+    </p>
+  </details>
+
+  <details>
+    <summary>PC 配置要求？真的要 160GB 硬盘？</summary>
+    <p>
+      是的，PC 版本体 160GB 起步，<b>必须 SSD</b>（机械硬盘加载会卡死）。最低配 GTX 1060 6G + 16G 内存能跑 1080p 中画质，4K 60帧推荐 RTX 4070 起步。光追完整体验需要 RTX 5080 / 5090。
+    </p>
+  </details>
+
+  <details>
+    <summary>序章资格赛能跳过吗？</summary>
+    <p>
+      不能整个跳过，但 1.5 小时左右就能打完。这部分包含 Audi R8、Honda City 等多种车手感教学，<b>系列老玩家也建议体验</b>——本作物理表现和前作不同。
+    </p>
+  </details>
+
+  <details>
+    <summary>偷跑被封号怎么办？</summary>
+    <p>
+      官方对未加密泄露版本玩家实施了<b>硬件封禁</b>，无法解封。请<b>务必通过正版渠道游玩</b>，Game Pass 是最划算的选择。
+    </p>
+  </details>
+
+  <details>
+    <summary>PS5 版什么时候出？</summary>
+    <p>
+      官方公告 <b>2026 下半年</b>登陆 PS5。可以先到 PSN 加心愿单等通知。微软已确认 4 款第一方核心大作登陆 PS5，FH6 是其中之一。
+    </p>
+  </details>
+
+  <details>
+    <summary>峠道对决总是输怎么办？</summary>
+    <p>
+      第一：换 <b>AE86 / GR86 / RX-7</b> 这种轻量后驱车，不要开超跑。<br>
+      第二：<b>关闭 TCS</b>，让车能轻微滑动。<br>
+      第三：<b>下载社区调校</b>，硬调一档悬挂。<br>
+      第四：<b>夜战跟车 0.5 秒</b>，看对手刹车灯学路线，最后一弯尾门超车。
+    </p>
+  </details>
+
+  <details>
+    <summary>怎么快速达到金色腕带传奇？</summary>
+    <p>
+      <b>双线并进</b>：嘉年华主线 + Discover Japan 印章。每升 1 级腕带必跑当周 Festival Playlist 拿额外积分。AI 难度调到 Pro+ 一场比赛的腕带积分翻倍。预计正常进度 30-40 小时，挂机刷可压缩到 20 小时。
+    </p>
+  </details>
+
+  <details>
+    <summary>哪些车不要急着卖？</summary>
+    <p>
+      <b>Forza Edition 车</b>（带 FE 后缀，CR / EXP / Skill 加成）<b>永远别卖</b>。<b>谷仓宝藏</b>不能卖。
+      <b>预购法拉利 J50</b>是限时奖励，绝版。<b>Aftermarket Cars 路边稀有版</b>升级后通常涨价，慢慢出。
+    </p>
+  </details>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="quote">"精确性不是重点，感受才是。"</div>
+  <div>—— Forza Horizon 6 设计总监 Torben Ellert</div>
+  <div style="margin-top:24px;color:#5b6580">
+    🔵 攻略由小圆点整理 · 数据来源：IGN / Polygon / Forza 官网 / 4Gamers / Gametruth · 截至 2026 年 5 月<br>
+    本攻略持续更新中，发现新内容会同步补充。Have fun in Japan! 🗾
+  </div>
+</footer>
+
+</body>
+</html>
